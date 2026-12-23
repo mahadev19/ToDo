@@ -1,0 +1,16 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-marigold: #ffc629;
+}
+
+/* Added by CursorEffect, which draws its own pointer. */
+.custom-cursor,
+.custom-cursor * {
+  cursor: none !important;
+}
+
+/* Text fields keep the normal cursor so typing stays precise. */
+.custom-cursor :is(input:not([type='checkbox']), select) {
+  cursor: auto !important;
+}
