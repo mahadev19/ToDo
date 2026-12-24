@@ -1,13 +1,6 @@
 {
   "todos": [
     {
-      "id": 1,
-      "title": "Buy milk",
-      "done": true,
-      "dueDate": "2026-12-28",
-      "priority": "High"
-    },
-    {
       "id": 2,
       "title": "Learn React Router",
       "done": true,
