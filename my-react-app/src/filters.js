@@ -1,25 +1,25 @@
-import { PiCheckCircle, PiCircle, PiListBullets } from 'react-icons/pi'
+import { Circle, CircleCheck, LayoutList } from 'lucide-react'
 
 export const FILTERS = [
   {
     status: 'all',
     label: 'All',
     path: '/',
-    Icon: PiListBullets,
+    Icon: LayoutList,
     matches: () => true,
   },
   {
     status: 'active',
     label: 'Active',
     path: '/?status=active',
-    Icon: PiCircle,
+    Icon: Circle,
     matches: (todo) => !todo.done,
   },
   {
     status: 'completed',
     label: 'Completed',
     path: '/?status=completed',
-    Icon: PiCheckCircle,
+    Icon: CircleCheck,
     matches: (todo) => todo.done,
   },
 ]

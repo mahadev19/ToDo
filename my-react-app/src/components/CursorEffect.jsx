@@ -3,6 +3,8 @@ import { useEffect, useRef } from 'react'
 const STAR_LIFE = 700 // milliseconds
 const STAR_SPACING = 22 // pixels the mouse travels between stars
 const TEXT_FIELDS = 'input:not([type="checkbox"]), select'
+// The circle hides here, so it doesn't cover an icon's hover animation.
+const ICONS = '.icon, button[aria-label]'
 
 function createStar(x, y) {
   return {
@@ -83,9 +85,10 @@ function CursorEffect() {
       const { clientX: x, clientY: y, target } = event
       const overText = target.closest?.(TEXT_FIELDS)
       const overControl = target.closest?.('a, button, input')
+      const overIcon = target.closest?.(ICONS)
 
       root.classList.add('custom-cursor')
-      circle.style.opacity = overText ? 0 : 1
+      circle.style.opacity = overText || overIcon ? 0 : 1
       circle.style.translate = `${x}px ${y}px`
       circle.style.scale = overControl ? 1.6 : 1
 

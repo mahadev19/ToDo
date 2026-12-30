@@ -1,5 +1,8 @@
 import cors from 'cors';
 import express from 'express';
+import mongoose from 'mongoose';
+import { requireAuth } from './middleware/requireAuth.js';
+import authRouter from './routes/auth.routes.js';
 import tasksRouter from './routes/tasks.routes.js';
 
 const port = process.env.PORT || 4000;
@@ -19,7 +22,8 @@ app.get('/health', (req, res) => {
   res.json({ status: 'ok' });
 });
 
-app.use('/api/v1/tasks', tasksRouter);
+app.use('/api/v1/auth', authRouter);
+app.use('/api/v1/tasks', requireAuth, tasksRouter);
 
 // Error handler: must come after the routes and take four arguments.
 app.use((error, req, res, next) => {
@@ -33,6 +37,10 @@ app.use((error, req, res, next) => {
   console.error(error);
   res.status(500).json({ error: 'Internal server error' });
 });
+
+// Connect first, so no request arrives before the database is ready.
+await mongoose.connect(process.env.MONGODB_URI);
+console.log('Connected to MongoDB');
 
 app.listen(port, (error) => {
   if (error) throw error;

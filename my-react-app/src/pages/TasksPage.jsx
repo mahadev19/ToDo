@@ -1,9 +1,10 @@
 import { useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { PiMagnifyingGlass, PiPlusBold, PiXBold } from 'react-icons/pi'
+import { Plus, Search, X } from 'lucide-react'
 import { useSearchParams } from 'react-router'
 import { createTask, deleteTask, getTasks, updateTask } from '../api/tasks.js'
+import Icon from '../components/Icon.jsx'
 import TaskForm from '../components/TaskForm.jsx'
 import TaskItem from '../components/TaskItem.jsx'
 import { getFilter } from '../filters.js'
@@ -83,11 +84,7 @@ function TasksPage() {
           onClick={toggleForm}
           className="inline-flex h-11 shrink-0 cursor-pointer items-center gap-2 bg-black px-4 font-medium text-white hover:bg-neutral-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black lg:hidden"
         >
-          {formOpen ? (
-            <PiXBold aria-hidden="true" />
-          ) : (
-            <PiPlusBold aria-hidden="true" />
-          )}
+          <Icon as={formOpen ? X : Plus} motion="turn" />
           {formOpen ? 'Close' : 'New task'}
         </button>
       </div>
@@ -115,10 +112,11 @@ function TasksPage() {
         </section>
 
         <section aria-label={`${filter.label} tasks`} className="min-w-0">
-          <div className="relative">
-            <PiMagnifyingGlass
+          <div className="icon-hover relative">
+            <Icon
+              as={Search}
+              fills
               className="pointer-events-none absolute top-3 left-3 size-5 text-neutral-600"
-              aria-hidden="true"
             />
             <input
               type="search"
@@ -134,8 +132,8 @@ function TasksPage() {
             <p className="py-6 text-neutral-600">Loading tasks…</p>
           ) : isError ? (
             <p role="alert" className="py-6 text-red-700">
-              Couldn't load tasks. Start the API with "npm run api", then
-              refresh.
+              Couldn't load tasks. Start the server with "npm run dev" in the
+              server folder, then refresh.
             </p>
           ) : visibleTodos.length === 0 ? (
             <p className="py-6 text-neutral-600 wrap-anywhere">

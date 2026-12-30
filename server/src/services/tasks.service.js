@@ -1,42 +1,44 @@
-import { randomUUID } from 'node:crypto';
+import mongoose from 'mongoose';
+import Task from '../models/task.model.js';
 
-// Tasks live in memory, so they are lost when the server restarts.
-const tasks = [];
+// Every function takes the owner's user id and only touches that user's tasks.
+// Someone else's task looks the same as one that doesn't exist.
+//
+// Mongoose throws on ids it can't convert to an ObjectId,
+// so each function that takes an id checks it first.
 
-export async function listTasks() {
-  return tasks;
+export async function listTasks(owner) {
+  return Task.find({ owner });
 }
 
-export async function getTask(id) {
-  return tasks.find((task) => task.id === id);
+// Returns null if the id is invalid or doesn't exist.
+export async function getTask(owner, id) {
+  if (!mongoose.isValidObjectId(id)) return null;
+  return Task.findOne({ _id: id, owner });
 }
 
-export async function createTask({ title }) {
-  const task = {
-    id: randomUUID(),
-    title,
-    done: false,
-    createdAt: new Date().toISOString(),
-  };
-  tasks.push(task);
-  return task;
+export async function createTask(owner, { title, done, dueDate, priority }) {
+  return Task.create({ owner, title, done, dueDate, priority });
 }
 
-// Returns the updated task, or undefined if the id doesn't exist.
-export async function updateTask(id, { title, done }) {
-  const task = await getTask(id);
-  if (!task) return undefined;
-
-  if (title !== undefined) task.title = title;
-  if (done !== undefined) task.done = done;
-  return task;
+// Returns the updated task, or null if the id is invalid or doesn't exist.
+// Mongoose ignores fields that are undefined.
+export async function updateTask(
+  owner,
+  id,
+  { title, done, dueDate, priority },
+) {
+  if (!mongoose.isValidObjectId(id)) return null;
+  return Task.findOneAndUpdate(
+    { _id: id, owner },
+    { title, done, dueDate, priority },
+    { returnDocument: 'after', runValidators: true },
+  );
 }
 
-// Returns true if a task was deleted, or false if the id doesn't exist.
-export async function deleteTask(id) {
-  const index = tasks.findIndex((task) => task.id === id);
-  if (index === -1) return false;
-
-  tasks.splice(index, 1);
-  return true;
+// Returns true if a task was deleted, or false if the id is invalid or doesn't exist.
+export async function deleteTask(owner, id) {
+  if (!mongoose.isValidObjectId(id)) return false;
+  const task = await Task.findOneAndDelete({ _id: id, owner });
+  return task !== null;
 }
