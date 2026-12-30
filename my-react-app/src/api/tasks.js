@@ -1,29 +1,23 @@
-const API_URL = 'http://localhost:3000/todos'
+import { request } from './request.js'
 
-async function request(url, method = 'GET', body) {
-  const response = await fetch(url, {
-    method,
-    headers: body && { 'Content-Type': 'application/json' },
-    body: body && JSON.stringify(body),
-  })
-  if (!response.ok) {
-    const error = new Error(`Request failed with status ${response.status}`)
-    error.status = response.status
-    throw error
-  }
-  return response.json()
-}
+const API_URL = 'http://localhost:4000/api/v1/tasks'
 
 function taskUrl(id) {
   return `${API_URL}/${encodeURIComponent(id)}`
 }
 
-export function getTasks() {
-  return request(API_URL)
+// Fills in fields the pages rely on, in case a saved task is missing them.
+function withDefaults(task) {
+  return { ...task, title: task.title ?? 'Untitled task', done: task.done ?? false }
 }
 
-export function getTask(id) {
-  return request(taskUrl(id))
+export async function getTasks() {
+  const tasks = await request(API_URL)
+  return tasks.map(withDefaults)
+}
+
+export async function getTask(id) {
+  return withDefaults(await request(taskUrl(id)))
 }
 
 // `details` holds the optional fields: dueDate and priority.

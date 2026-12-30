@@ -1,7 +1,8 @@
 import { useId } from 'react'
 import { useForm } from 'react-hook-form'
-import { PiCheckBold, PiPlusBold } from 'react-icons/pi'
+import { Check, Plus } from 'lucide-react'
 import { INPUT_STYLE } from '../styles.js'
+import Icon from './Icon.jsx'
 
 const PRIORITIES = ['Low', 'Medium', 'High']
 const DEFAULT_PRIORITY = 'Medium'
@@ -90,11 +91,7 @@ function TaskForm({ todo, onSubmit, onCancel, saving }) {
             disabled={saving}
             className="inline-flex h-11 grow cursor-pointer items-center justify-center gap-2 bg-black px-6 font-medium text-white hover:bg-neutral-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black"
           >
-            {todo ? (
-              <PiCheckBold aria-hidden="true" />
-            ) : (
-              <PiPlusBold aria-hidden="true" />
-            )}
+            {todo ? <Icon as={Check} /> : <Icon as={Plus} motion="turn" />}
             {todo ? 'Save' : 'Add'}
           </button>
           {onCancel && (

@@ -1,13 +1,9 @@
 import { useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
-import {
-  PiCalendarBlank,
-  PiFlagFill,
-  PiPencilSimple,
-  PiTrash,
-} from 'react-icons/pi'
+import { Calendar, Flag, Pencil, Trash2 } from 'lucide-react'
 import { Link } from 'react-router'
 import { formatDate } from '../formatDate.js'
+import Icon from './Icon.jsx'
 import TaskForm from './TaskForm.jsx'
 
 const PRIORITY_STYLES = {
@@ -65,15 +61,15 @@ function TaskItem({ todo, onToggle, onEdit, onDelete, saving }) {
           <div className="mt-1 flex flex-wrap gap-x-4 text-sm">
             {todo.priority && (
               <span
-                className={`inline-flex items-center gap-1 ${PRIORITY_STYLES[todo.priority]}`}
+                className={`icon-hover inline-flex items-center gap-1 [--icon-fill:currentColor] ${PRIORITY_STYLES[todo.priority]}`}
               >
-                <PiFlagFill aria-hidden="true" />
+                <Icon as={Flag} fills />
                 {todo.priority}
               </span>
             )}
             {todo.dueDate && (
-              <span className="inline-flex items-center gap-1 text-neutral-600">
-                <PiCalendarBlank aria-hidden="true" />
+              <span className="icon-hover inline-flex items-center gap-1 text-neutral-600">
+                <Icon as={Calendar} fills />
                 Due {formatDate(todo.dueDate)}
               </span>
             )}
@@ -88,16 +84,16 @@ function TaskItem({ todo, onToggle, onEdit, onDelete, saving }) {
         onClick={() => setEditing(true)}
         className="-my-2 cursor-pointer p-3 sm:-my-1 sm:p-2 text-neutral-600 hover:text-black focus-visible:outline-2 focus-visible:outline-black"
       >
-        <PiPencilSimple className="size-5" aria-hidden="true" />
+        <Icon as={Pencil} fills className="size-5" />
       </button>
       <button
         type="button"
         title="Delete"
         aria-label={`Delete ${todo.title}`}
         onClick={() => onDelete(todo.id)}
-        className="-my-2 cursor-pointer p-3 sm:-my-1 sm:p-2 text-neutral-600 hover:text-red-700 focus-visible:outline-2 focus-visible:outline-black"
+        className="-my-2 cursor-pointer p-3 sm:-my-1 sm:p-2 [--icon-fill:var(--color-red-300)] text-neutral-600 hover:text-red-700 focus-visible:outline-2 focus-visible:outline-black"
       >
-        <PiTrash className="size-5" aria-hidden="true" />
+        <Icon as={Trash2} fills className="size-5" />
       </button>
     </li>
   )

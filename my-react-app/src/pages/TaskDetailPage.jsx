@@ -1,8 +1,9 @@
 import { useQuery } from '@tanstack/react-query'
-import { PiArrowLeft } from 'react-icons/pi'
+import { ArrowLeft } from 'lucide-react'
 import { Link, useParams } from 'react-router'
 import { getTask } from '../api/tasks.js'
-import { formatDate } from '../formatDate.js'
+import Icon from '../components/Icon.jsx'
+import TaskCard from '../components/TaskCard.jsx'
 
 function TaskDetailPage() {
   const { id } = useParams()
@@ -29,31 +30,18 @@ function TaskDetailPage() {
     )
   }
 
-  const details = [
-    ['Task id', task.id],
-    ['Status', task.done ? 'Completed' : 'Active'],
-    ['Priority', task.priority || 'Not set'],
-    ['Due date', task.dueDate ? formatDate(task.dueDate) : 'Not set'],
-  ]
-
   return (
     <>
       <Link
         to="/"
         className="mb-4 inline-flex min-h-11 items-center gap-2 text-neutral-600 hover:text-black hover:underline"
       >
-        <PiArrowLeft aria-hidden="true" />
+        <Icon as={ArrowLeft} motion="back" />
         All tasks
       </Link>
-      <h1 className="text-2xl font-bold wrap-anywhere sm:text-3xl">{task.title}</h1>
-      <dl className="mt-6 border-t-2 border-black">
-        {details.map(([label, value]) => (
-          <div key={label} className="flex border-b border-neutral-300 py-3">
-            <dt className="w-32 text-neutral-600">{label}</dt>
-            <dd>{value}</dd>
-          </div>
-        ))}
-      </dl>
+      <div className="pb-6">
+        <TaskCard task={task} />
+      </div>
     </>
   )
 }
